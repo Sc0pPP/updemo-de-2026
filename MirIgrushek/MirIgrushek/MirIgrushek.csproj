@@ -4,19 +4,16 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
-    <Nullable>enable</Nullable>
+    <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>MirIgrushek</RootNamespace>
     <AssemblyName>MirIgrushek</AssemblyName>
     <ApplicationIcon>..\images\icon.ico</ApplicationIcon>
-    <!-- Разрешает сборку WPF-проекта на машинах без Windows -->
+    <!-- Позволяет собирать WPF-проект на машинах без Windows -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <!-- XML-файл документации (документирующие комментарии ///) -->
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="images\**" />
     <Content Include="..\images\**\*">
       <Link>images\%(RecursiveDir)%(FileName)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -24,7 +21,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
 
