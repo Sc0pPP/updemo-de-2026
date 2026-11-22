@@ -1,0 +1,507 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MirIgrushek</name>
+    </assembly>
+    <members>
+        <member name="T:MirIgrushek.App">
+            <summary>
+            Точка входа приложения. Глобальный обработчик необработанных
+            исключений предотвращает аварийное завершение работы программы.
+            </summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.App.OnStartup(System.Windows.StartupEventArgs)">
+            <summary>Запускает приложение и подключает глобальный обработчик ошибок.</summary>
+        </member>
+        <member name="M:MirIgrushek.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:MirIgrushek.Helpers.ImageHelper">
+            <summary>
+            Загрузка и сохранение фотографий товаров.
+            Все изображения хранятся в папке images рядом с исполняемым файлом
+            приложения; в базе данных хранится только относительный путь.
+            </summary>
+        </member>
+        <member name="F:MirIgrushek.Helpers.ImageHelper.MaxPhotoWidth">
+            <summary>Максимальная ширина фотографии товара, пикселей.</summary>
+        </member>
+        <member name="F:MirIgrushek.Helpers.ImageHelper.MaxPhotoHeight">
+            <summary>Максимальная высота фотографии товара, пикселей.</summary>
+        </member>
+        <member name="P:MirIgrushek.Helpers.ImageHelper.ImagesDirectory">
+            <summary>Полный путь к папке images рядом с приложением.</summary>
+        </member>
+        <member name="P:MirIgrushek.Helpers.ImageHelper.ProductsDirectory">
+            <summary>Полный путь к папке с фотографиями товаров.</summary>
+        </member>
+        <member name="M:MirIgrushek.Helpers.ImageHelper.LoadPhoto(System.String)">
+            <summary>
+            Загружает фотографию товара; если файл отсутствует, возвращает
+            картинку-заглушку picture.png из ресурсов.
+            </summary>
+            <param name="relativePath">Относительный путь из базы данных.</param>
+        </member>
+        <member name="M:MirIgrushek.Helpers.ImageHelper.SavePhoto(System.String)">
+            <summary>
+            Копирует выбранное изображение в папку приложения, уменьшая его
+            до размеров не более 300x200 пикселей.
+            </summary>
+            <param name="sourcePath">Исходный файл, выбранный администратором.</param>
+            <returns>Относительный путь сохранённого файла для записи в БД.</returns>
+        </member>
+        <member name="M:MirIgrushek.Helpers.ImageHelper.DeletePhotoIfOwned(System.String)">
+            <summary>
+            Удаляет ранее сохранённую фотографию товара из папки приложения.
+            </summary>
+            <param name="relativePath">Относительный путь из базы данных.</param>
+        </member>
+        <member name="T:MirIgrushek.Helpers.PhotoToImageConverter">
+            <summary>
+            Преобразует относительный путь фотографии товара в изображение;
+            при отсутствии фото подставляет картинку-заглушку из ресурсов.
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Helpers.PhotoToImageConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>Возвращает изображение товара или картинку-заглушку.</summary>
+        </member>
+        <member name="M:MirIgrushek.Helpers.PhotoToImageConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>Обратное преобразование не поддерживается.</summary>
+        </member>
+        <member name="T:MirIgrushek.Models.LookupItem">
+            <summary>Элемент справочника (категория, поставщик, единица измерения и т.п.).</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.LookupItem.Id">
+            <summary>Идентификатор элемента.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.LookupItem.Name">
+            <summary>Название элемента.</summary>
+        </member>
+        <member name="M:MirIgrushek.Models.LookupItem.ToString">
+            <summary>Представление элемента в списках.</summary>
+        </member>
+        <member name="T:MirIgrushek.Models.Order">
+            <summary>Заказ пользователя.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.Id">
+            <summary>Идентификатор заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.OrderDate">
+            <summary>Дата оформления заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.DeliveryDate">
+            <summary>Дата выдачи заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.PickupPointId">
+            <summary>Идентификатор пункта выдачи.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.PickupPointAddress">
+            <summary>Адрес пункта выдачи.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.UserId">
+            <summary>Идентификатор авторизированного клиента; null — клиент не указан.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.UserFullName">
+            <summary>ФИО авторизированного клиента.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.Code">
+            <summary>Код для получения заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.StatusId">
+            <summary>Идентификатор статуса заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.StatusName">
+            <summary>Название статуса заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.Items">
+            <summary>Позиции состава заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Order.Composition">
+            <summary>Состав заказа строкой: «ID товара, количество, ...».</summary>
+        </member>
+        <member name="T:MirIgrushek.Models.OrderItem">
+            <summary>Позиция состава заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.OrderItem.OrderId">
+            <summary>Идентификатор заказа.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.OrderItem.ProductId">
+            <summary>Идентификатор товара.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.OrderItem.ProductName">
+            <summary>Наименование товара.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.OrderItem.Count">
+            <summary>Количество товара в заказе.</summary>
+        </member>
+        <member name="T:MirIgrushek.Models.Product">
+            <summary>Товар, хранящийся в базе данных.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Id">
+            <summary>Идентификатор товара.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Name">
+            <summary>Наименование товара.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Description">
+            <summary>Описание товара.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Photo">
+            <summary>Путь к фотографии товара; null — выводится картинка-заглушка.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Price">
+            <summary>Цена товара без учёта скидки.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Discount">
+            <summary>Действующая скидка, проценты (0–100).</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.Stock">
+            <summary>Количество на складе.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.CategoryId">
+            <summary>Идентификатор категории.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.CategoryName">
+            <summary>Название категории.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.SupplierId">
+            <summary>Идентификатор поставщика.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.SupplierName">
+            <summary>Название поставщика.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.ManufacturerId">
+            <summary>Идентификатор производителя.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.ManufacturerName">
+            <summary>Название производителя.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.UnitId">
+            <summary>Идентификатор единицы измерения.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.UnitName">
+            <summary>Название единицы измерения.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.FinalPrice">
+            <summary>Итоговая цена с учётом действующей скидки.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.HasDiscount">
+            <summary>Признак наличия скидки у товара.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Product.HasBigDiscount">
+            <summary>
+            Признак большой скидки: превышает порог руководства по стилю
+            (более 17%).
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Models.Product.MatchesSearch(System.String)">
+            <summary>
+            Проверяет вхождение поискового запроса в любое текстовое поле товара.
+            </summary>
+            <param name="query">Поисковый запрос.</param>
+        </member>
+        <member name="T:MirIgrushek.Models.Role">
+            <summary>Роль пользователя системы.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Role.Id">
+            <summary>Идентификатор роли.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.Role.Name">
+            <summary>Название роли.</summary>
+        </member>
+        <member name="T:MirIgrushek.Models.User">
+            <summary>Пользователь информационной системы.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.Id">
+            <summary>Идентификатор пользователя.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.RoleId">
+            <summary>Идентификатор роли.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.RoleName">
+            <summary>Название роли.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.Surname">
+            <summary>Фамилия.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.Name">
+            <summary>Имя.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.Patronymic">
+            <summary>Отчество.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.Login">
+            <summary>Логин (адрес электронной почты).</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.Password">
+            <summary>Пароль.</summary>
+        </member>
+        <member name="P:MirIgrushek.Models.User.FullName">
+            <summary>ФИО полностью.</summary>
+        </member>
+        <member name="T:MirIgrushek.Services.Database">
+            <summary>
+            Предоставляет строку подключения к базе данных MS SQL Server.
+            </summary>
+        </member>
+        <member name="P:MirIgrushek.Services.Database.ConnectionString">
+            <summary>Строка подключения из файла конфигурации App.config.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.Database.CreateConnection">
+            <summary>Создаёт новое подключение к базе данных.</summary>
+        </member>
+        <member name="T:MirIgrushek.Services.LookupService">
+            <summary>
+            Загрузка справочников (категории, поставщики, единицы измерения,
+            статусы заказов, пункты выдачи).
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Services.LookupService.GetCategories">
+            <summary>Возвращает список категорий товаров.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.LookupService.GetSuppliers">
+            <summary>Возвращает список поставщиков.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.LookupService.GetUnits">
+            <summary>Возвращает список единиц измерения.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.LookupService.GetOrderStatuses">
+            <summary>Возвращает список статусов заказов.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.LookupService.GetPickupPoints">
+            <summary>Возвращает список пунктов выдачи с полными адресами.</summary>
+        </member>
+        <member name="T:MirIgrushek.Services.OrderService">
+            <summary>
+            Операции чтения и изменения данных о заказах.
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Services.OrderService.GetAll">
+            <summary>Возвращает все заказы вместе с составом.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.OrderService.GetById(System.Int32)">
+            <summary>Возвращает заказ по идентификатору.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.OrderService.Insert(MirIgrushek.Models.Order)">
+            <summary>Добавляет новый заказ вместе с составом.</summary>
+            <returns>Идентификатор созданного заказа.</returns>
+        </member>
+        <member name="M:MirIgrushek.Services.OrderService.Update(MirIgrushek.Models.Order)">
+            <summary>Обновляет данные существующего заказа вместе с составом.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.OrderService.Delete(System.Int32)">
+            <summary>Удаляет заказ вместе с составом.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.OrderService.GetNextCode">
+            <summary>Возвращает следующий свободный код для получения заказа.</summary>
+        </member>
+        <member name="T:MirIgrushek.Services.ProductService">
+            <summary>
+            Операции чтения и изменения данных о товарах.
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Services.ProductService.GetAll">
+            <summary>Возвращает все товары из базы данных.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.ProductService.GetById(System.Int32)">
+            <summary>Возвращает товар по идентификатору.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.ProductService.Insert(MirIgrushek.Models.Product)">
+            <summary>Добавляет новый товар; идентификатор вычисляется автоматически.</summary>
+            <returns>Идентификатор созданного товара.</returns>
+        </member>
+        <member name="M:MirIgrushek.Services.ProductService.Update(MirIgrushek.Models.Product)">
+            <summary>Обновляет данные существующего товара.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.ProductService.IsInOrder(System.Int32)">
+            <summary>Проверяет, присутствует ли товар хотя бы в одном заказе.</summary>
+        </member>
+        <member name="M:MirIgrushek.Services.ProductService.Delete(System.Int32)">
+            <summary>Удаляет товар из базы данных.</summary>
+        </member>
+        <member name="T:MirIgrushek.Services.UserService">
+            <summary>
+            Операции авторизации пользователей.
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Services.UserService.Authenticate(System.String,System.String)">
+            <summary>
+            Ищет пользователя с указанными логином и паролем.
+            </summary>
+            <param name="login">Логин пользователя.</param>
+            <param name="password">Пароль пользователя.</param>
+            <returns>Найденный пользователь или null.</returns>
+        </member>
+        <member name="T:MirIgrushek.Session">
+            <summary>
+            Данные текущего сеанса работы пользователя.
+            </summary>
+        </member>
+        <member name="P:MirIgrushek.Session.CurrentUser">
+            <summary>Текущий авторизованный пользователь; null — гость.</summary>
+        </member>
+        <member name="P:MirIgrushek.Session.IsGuest">
+            <summary>Признак работы в режиме гостя.</summary>
+        </member>
+        <member name="T:MirIgrushek.Theme">
+            <summary>
+            Цветовая схема приложения согласно руководству по стилю задания.
+            Основной фон — белый, дополнительный фон и цвет акцента — ниже.
+            </summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.MainBackground">
+            <summary>Основной фон окон (белый).</summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.SecondaryBackground">
+            <summary>Дополнительный фон панелей.</summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.AccentBackground">
+            <summary>Цвет акцентирования внимания на целевом действии.</summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.BigDiscountBackground">
+            <summary>Фон строки со скидкой более 17%.</summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.OutOfStockBackground">
+            <summary>Фон строки товара, отсутствующего на складе (голубым цветом).</summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.BigDiscountThreshold">
+            <summary>Порог действующей скидки для усиленной подсветки строки.</summary>
+        </member>
+        <member name="F:MirIgrushek.Theme.CompanyName">
+            <summary>Название организации, отображаемое в заголовках окон.</summary>
+        </member>
+        <member name="T:MirIgrushek.Views.CatalogWindow">
+            <summary>
+            Окно со списком товаров. Гость и авторизированный клиент видят товары
+            без фильтрации, сортировки и поиска; менеджер дополнительно получает
+            поиск, сортировку, фильтрацию и доступ к заказам; администратор —
+            полное управление товарами и заказами.
+            </summary>
+            <summary>
+            CatalogWindow
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.#ctor">
+            <summary>Создаёт окно списка товаров и настраивает интерфейс по роли пользователя.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.ApplyView">
+            <summary>Применяет поиск, фильтрацию и сортировку в реальном времени.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.ApplyFilter(System.Collections.Generic.IEnumerable{MirIgrushek.Models.Product})">
+            <summary>Фильтрует товары по выбранному поставщику.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.FillFilter">
+            <summary>Заполняет фильтр списком поставщиков из базы данных.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.ApplySort(System.Collections.Generic.IEnumerable{MirIgrushek.Models.Product})">
+            <summary>Сортирует товары по выбранному критерию и направлению.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.EditWindowAlreadyOpen">
+            <summary>
+            Проверяет, не открыто ли уже окно добавления/редактирования товара:
+            одновременно допускается не более одного такого окна.
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Views.CatalogWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:MirIgrushek.Views.MainWindow">
+            <summary>
+            Окно входа — первое окно, которое видит пользователь.
+            Позволяет авторизоваться по данным из базы или войти как гость.
+            </summary>
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Views.MainWindow.#ctor">
+            <summary>Создаёт окно входа и устанавливает фокус в поле логина.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:MirIgrushek.Views.OrderEditWindow">
+            <summary>
+            Окно добавления нового заказа или редактирования существующего.
+            Доступно только администратору.
+            </summary>
+            <summary>
+            OrderEditWindow
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Views.OrderEditWindow.#ctor(MirIgrushek.Models.Order)">
+            <summary>
+            Создаёт окно добавления нового заказа (order = null)
+            или редактирования существующего.
+            </summary>
+            <param name="order">Редактируемый заказ либо null для добавления.</param>
+        </member>
+        <member name="M:MirIgrushek.Views.OrderEditWindow.ValidateInput(MirIgrushek.Models.Order@)">
+            <summary>Проверяет поля формы и собирает объект заказа.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.OrderEditWindow.TryParseComposition(System.String,MirIgrushek.Models.Order)">
+            <summary>Разбирает состав заказа формата «ID, кол-во, ID, кол-во».</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.OrderEditWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:MirIgrushek.Views.OrdersWindow">
+            <summary>
+            Окно со списком заказов. Доступно менеджеру (просмотр)
+            и администратору (полное управление заказами).
+            </summary>
+            <summary>
+            OrdersWindow
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Views.OrdersWindow.#ctor">
+            <summary>Создаёт окно списка заказов и настраивает права редактирования.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.OrdersWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:MirIgrushek.Views.ProductEditWindow">
+            <summary>
+            Окно добавления нового товара или редактирования существующего.
+            Доступно только администратору; одновременно может быть открыто
+            не более одного такого окна.
+            </summary>
+            <summary>
+            ProductEditWindow
+            </summary>
+        </member>
+        <member name="M:MirIgrushek.Views.ProductEditWindow.#ctor(MirIgrushek.Models.Product)">
+            <summary>
+            Создаёт окно добавления нового товара (product = null)
+            или редактирования существующего.
+            </summary>
+            <param name="product">Редактируемый товар либо null для добавления.</param>
+        </member>
+        <member name="M:MirIgrushek.Views.ProductEditWindow.ValidateInput(MirIgrushek.Models.Product@)">
+            <summary>Проверяет поля формы и собирает объект товара.</summary>
+        </member>
+        <member name="M:MirIgrushek.Views.ProductEditWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>
