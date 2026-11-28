@@ -1,7 +1,10 @@
+using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows;
 using System.Windows.Controls;
+
 
 namespace VelosipedDrive;
 
@@ -112,7 +115,11 @@ public partial class OrderEditWindow : Window
     {
         // ---- Разбор состава заказа: «ID товара, количество, ...» ----
         string[] parts = txtComposition.Text.Split(new[] { ',', ';' },
-            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < parts.Length; i++)
+        {
+            parts[i] = parts[i].Trim();
+        }
         List<KeyValuePair<int, int>> items = new List<KeyValuePair<int, int>>();
         if (parts.Length == 0 || parts.Length % 2 != 0)
         {

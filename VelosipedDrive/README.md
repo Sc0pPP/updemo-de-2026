@@ -31,7 +31,8 @@
 
 ## Технологии
 
-- Платформа: WPF (Windows Presentation Foundation), .NET 8, язык C#;
+- Платформа: WPF (Windows Presentation Foundation), .NET Framework 4.8, язык C#;
+- Среда разработки: Visual Studio 2022 (решения .sln открываются без дополнительных SDK);
 - СУБД: Microsoft SQL Server (подключение через ADO.NET, System.Data.SqlClient);
 - Структура БД: третья нормальная форма (3НФ), ссылочная целостность (PK/FK);
 - Данные импортированы из файлов заказчика (import: Tovar.xlsx, user_import.xlsx,
@@ -43,8 +44,8 @@
    Studio (SSMS). Скрипт создаёт БД, таблицы, ключи, связи и загружает данные импорта.
 2. При необходимости измените строку подключения `ConnectionString` в начале файла
    `App.xaml.cs` (по умолчанию `Data Source=.\SQLEXPRESS`, Windows-аутентификация).
-3. Откройте решение `.sln` в Visual Studio и запустите приложение (F5),
-   либо выполните `dotnet build` и запустите `.exe` из папки `publish` или `bin`.
+3. Откройте решение `.sln` в Visual Studio 2022 и запустите приложение (F5),
+   либо запустите готовый `.exe` из папки `publish`.
 4. Резервная копия БД: выполните `db/backup.sql` (формирует файл
    `user<Номер рабочего места>.bak` и выполняет пробное восстановление).
 
