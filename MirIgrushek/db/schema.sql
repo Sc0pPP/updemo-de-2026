@@ -7,7 +7,11 @@
 USE master;
 GO
 IF DB_ID(N'MirIgrushekDB') IS NOT NULL
+BEGIN
+    -- Принудительно завершаем чужие подключения, чтобы удаление не блокировалось
+    ALTER DATABASE MirIgrushekDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
     DROP DATABASE MirIgrushekDB;
+END
 GO
 CREATE DATABASE MirIgrushekDB;
 GO

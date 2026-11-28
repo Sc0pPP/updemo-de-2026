@@ -7,7 +7,11 @@
 USE master;
 GO
 IF DB_ID(N'VelosipedDriveDB') IS NOT NULL
+BEGIN
+    -- Принудительно завершаем чужие подключения, чтобы удаление не блокировалось
+    ALTER DATABASE VelosipedDriveDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
     DROP DATABASE VelosipedDriveDB;
+END
 GO
 CREATE DATABASE VelosipedDriveDB;
 GO
